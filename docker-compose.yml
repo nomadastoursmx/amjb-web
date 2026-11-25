@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    container_name: amjb-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      AMJB_SITE_URL: http://localhost:8080
+      AMJB_ENV: local
+      AMJB_MAIL_TO: presidenteamjb@gmail.com
+    volumes:
+      - ./storage:/var/www/html/storage

@@ -1,0 +1,86 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Generar sitio estático
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, curl
+          coverage: none
+
+      - name: Configurar Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Generar HTML estático
+        env:
+          AMJB_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
+          AMJB_CNAME: ${{ vars.CUSTOM_DOMAIN }}
+        run: |
+          set -euo pipefail
+
+          BASE="${{ steps.pages.outputs.base_url }}"
+          if [ -z "$BASE" ]; then
+            if [ "${{ github.event.repository.name }}" = "${{ github.repository_owner }}.github.io" ]; then
+              BASE="https://${{ github.repository_owner }}.github.io"
+            else
+              BASE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+            fi
+          fi
+
+          export AMJB_STATIC=1
+          export AMJB_SITE_URL="$BASE"
+
+          php -S 127.0.0.1:8099 server.php > /tmp/php-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8099/ > /dev/null 2>&1; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          php tools/crawl.php dist
+
+      - name: Subir artefacto de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Desplegar
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publicar en Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

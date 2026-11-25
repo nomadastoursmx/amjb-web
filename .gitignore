@@ -1,0 +1,36 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias (no se usan, pero por si acaso)
+vendor/
+node_modules/
+
+# Herramientas locales de desarrollo
+.tools/
+.npm-cache/
+
+# Compilación estática para GitHub Pages
+dist/
+
+# Registros del formulario
+storage/*.log
+storage/*.tmp
+storage/sessions/*
+!storage/sessions/.gitkeep
+
+# Archivos comprimidos
+*.zip
+*.rar
+*.7z

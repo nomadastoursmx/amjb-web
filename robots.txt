@@ -1,0 +1,12 @@
+# Robots.txt — Asociación Mexicana de Jefes de Bomberos
+
+User-agent: *
+Allow: /
+
+Disallow: /includes/
+Disallow: /data/
+Disallow: /storage/
+Disallow: /docs/
+Disallow: /gracias.php
+
+Sitemap: https://www.bomberosdemexico.org.mx/sitemap.xml
