@@ -45,7 +45,11 @@ $categorias = array_keys($categorias);
     <div class="container">
         <article class="featured-news" data-reveal>
             <a class="featured-news__cover cover--<?= e($destacada['portada']) ?>" href="noticia.php?slug=<?= e($destacada['slug']) ?>" aria-hidden="true" tabindex="-1">
-                <span class="cover__mark">AMJB</span>
+                <?php if (!empty($destacada['imagen'])) : ?>
+                    <img class="featured-news__photo" src="<?= e((string) $destacada['imagen']) ?>" alt="" loading="lazy">
+                <?php else : ?>
+                    <span class="cover__mark">AMJB</span>
+                <?php endif; ?>
             </a>
             <div class="featured-news__body">
                 <span class="featured-news__cat"><?= e($destacada['categoria']) ?></span>

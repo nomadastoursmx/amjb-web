@@ -23,6 +23,7 @@ en **GitHub Pages**, conservando el código PHP en el repositorio.
 - Formulario de contacto con CSRF, honeypot, control de tiempo, límite de envíos,
   validación y respaldo en archivo. En GitHub Pages se envía por Web3Forms.
 - **Publicación gratuita en GitHub Pages** con compilación automática a HTML.
+- **Panel de noticias y fotos con Pages CMS**, sin tocar código.
 - SEO: metadatos por página, Open Graph, Twitter Cards, JSON-LD (`NGO` y `NewsArticle`),
   `sitemap.xml` y `robots.txt`.
 - Accesibilidad: navegación por teclado, `skip link`, foco visible, `aria-*`,
@@ -88,6 +89,7 @@ web-amjb/
 ├── gracias.php               Confirmación de envío
 ├── 404.php                   Página no encontrada
 ├── server.php                Enrutador para `php -S`
+├── .pages.yml                Configuración de Pages CMS (noticias y fotos)
 ├── .htaccess                 Seguridad, caché y compresión (Apache)
 ├── robots.txt / sitemap.xml  SEO
 ├── site.webmanifest          Iconos y PWA básica
@@ -98,8 +100,12 @@ web-amjb/
 │   ├── config.php            ⚙️ Datos institucionales y contacto
 │   ├── functions.php         Utilidades, iconos, correo
 │   ├── components.php        Componentes de interfaz
+│   ├── news.php              Carga de noticias y Markdown
+│   ├── vendor/Parsedown.php  Render de Markdown (MIT)
 │   ├── header.php / footer.php
 │   └── contact-handler.php   Validación del formulario
+├── content/
+│   └── noticias.json         📝 Noticias editables desde Pages CMS
 ├── pages/                    Contenido de cada página
 ├── data/                     📝 Noticias, programas, consejo, convenciones
 ├── assets/
@@ -124,7 +130,7 @@ web-amjb/
 | --- | --- |
 | Correo, teléfono, dirección, redes | `includes/config.php` |
 | Cifras de la portada | `includes/config.php` → `SITE_STATS` |
-| Noticias | `data/noticias.php` |
+| Noticias | Pages CMS o `content/noticias.json` |
 | Programas | `data/programas.php` |
 | Consejo Directivo | `data/consejo.php` |
 | Historia, misión, visión y valores | `data/institucional.php` |
@@ -185,9 +191,28 @@ docker compose up -d --build
 
 ---
 
+## Noticias y fotos (Pages CMS)
+
+El sitio incluye un panel gratuito para publicar noticias y subir fotos sin tocar
+código:
+
+1. Entra a <https://app.pagescms.org> e inicia sesión con GitHub.
+2. Instala la GitHub App de Pages CMS y dale acceso al repositorio.
+3. Abre **Noticias**, crea o edita una entrada y guarda.
+4. Pages CMS hace el commit y GitHub Pages reconstruye el sitio en uno o dos minutos.
+
+Los datos se guardan en `content/noticias.json` y las fotos en
+`assets/img/noticias/`. La guía completa está en
+[`docs/noticias-cms.md`](docs/noticias-cms.md).
+
+Si el panel no está disponible, también puedes editar `content/noticias.json`
+directamente en GitHub.
+
+---
+
 ## Seguridad
 
-- Las carpetas `includes/`, `data/`, `storage/` y `docs/` están bloqueadas por `.htaccess`.
+- Las carpetas `includes/`, `data/`, `storage/`, `docs/` y `tools/` están bloqueadas por `.htaccess`.
 - Los archivos `.log`, `.md`, `.ini`, `.yml` y `.env` no se sirven.
 - Cabeceras: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
   `Permissions-Policy` y HSTS (cuando hay HTTPS).
@@ -215,9 +240,11 @@ Estos puntos requieren decisión de la AMJB:
    contar con autorización de las personas identificables.
 5. **Aviso de privacidad.** Revisión legal según la LFPDPPP.
 6. **Cuotas de membresía.** El sitio no publica montos; confirmar si deben mostrarse.
-7. **GitHub Pages.** Activar Pages y crear el secreto `WEB3FORMS_KEY` antes de
-   difundir la URL; sin la clave, el formulario muestra un aviso.
-8. **Dominio propio.** Si se usa `www.bomberosdemexico.org.mx`, configurarlo en
+7. **Formulario.** Confirmar a qué correo llegan los mensajes de Web3Forms y probar
+   un envío real; la clave ya está configurada en el repositorio.
+8. **Pages CMS.** Instalar la GitHub App de Pages CMS para habilitar el panel de
+   noticias.
+9. **Dominio propio.** Si se usa `www.bomberosdemexico.org.mx`, configurarlo en
    **Settings → Pages → Custom domain** y en el DNS.
 
 ---

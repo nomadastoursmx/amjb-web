@@ -100,7 +100,11 @@ function news_card(array $noticia, bool $featured = false): string
 
     $html = '<article class="news-card' . ($featured ? ' news-card--featured' : '') . '" data-category="' . e((string) ($noticia['categoria'] ?? 'Noticia')) . '" data-reveal>';
     $html .= '<a class="news-card__cover cover--' . e($cover) . '" href="' . e($url) . '" aria-hidden="true" tabindex="-1">';
-    $html .= '<span class="cover__mark">AMJB</span>';
+    if (!empty($noticia['imagen'])) {
+        $html .= '<img class="news-card__photo" src="' . e((string) $noticia['imagen']) . '" alt="" loading="lazy">';
+    } else {
+        $html .= '<span class="cover__mark">AMJB</span>';
+    }
     $html .= '<span class="news-card__cat">' . e((string) ($noticia['categoria'] ?? 'Noticia')) . '</span>';
     $html .= '</a>';
     $html .= '<div class="news-card__body">';

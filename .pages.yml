@@ -1,0 +1,52 @@
+media:
+  input: assets/img/noticias
+  output: /assets/img/noticias
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: noticias
+    label: Noticias
+    type: file
+    path: content/noticias.json
+    format: json
+    list: true
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: slug
+        label: Identificador de la URL
+        type: string
+        required: true
+      - name: fecha
+        label: Fecha
+        type: date
+        required: true
+      - name: categoria
+        label: Categoría
+        type: select
+        options:
+          values: [Convención, Vinculación, Gremio, Alianzas, Historia]
+      - name: lugar
+        label: Lugar
+        type: string
+      - name: resumen
+        label: Resumen para la tarjeta
+        type: text
+      - name: cuerpo
+        label: Contenido de la nota
+        type: rich-text
+      - name: imagen
+        label: Fotografía de portada
+        type: image
+      - name: destacada
+        label: Destacar en portada
+        type: boolean
+      - name: fuente_nombre
+        label: Fuente (nombre)
+        type: string
+      - name: fuente_url
+        label: Fuente (enlace)
+        type: string

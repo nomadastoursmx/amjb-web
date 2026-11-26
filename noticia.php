@@ -60,7 +60,7 @@ if ($noticia === null) {
     exit;
 }
 
-$texto = implode(' ', $noticia['cuerpo']);
+$texto = $noticia['cuerpo_texto'] ?? strip_tags((string) ($noticia['cuerpo_html'] ?? ''));
 $minutos = reading_time($texto);
 $canonicalPath = STATIC_BUILD
     ? 'noticia-' . $noticia['slug'] . '.html'
@@ -125,15 +125,26 @@ require __DIR__ . '/includes/header.php';
             <div class="article__body prose">
                 <p class="lead"><?= e($noticia['resumen']) ?></p>
 
-                <?php foreach ($noticia['cuerpo'] as $parrafo) : ?>
-                    <p><?= e($parrafo) ?></p>
-                <?php endforeach; ?>
+                <?php if (!empty($noticia['imagen'])) : ?>
+                    <figure class="article__image">
+                        <img src="<?= e((string) $noticia['imagen']) ?>" alt="" loading="lazy">
+                    </figure>
+                <?php endif; ?>
 
-                <p class="article__source">
-                    Fuente:
-                    <a href="<?= e($noticia['fuente']['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($noticia['fuente']['nombre']) ?></a>
-                    · Publicado por la AMJB el <?= e(fecha_es($noticia['fecha'])) ?>.
-                </p>
+                <?= $noticia['cuerpo_html'] ?>
+
+                <?php if (($noticia['fuente']['nombre'] ?? '') !== '' || ($noticia['fuente']['url'] ?? '') !== '') : ?>
+                    <p class="article__source">
+                        <?php if (($noticia['fuente']['url'] ?? '') !== '') : ?>
+                            Fuente:
+                            <a href="<?= e((string) $noticia['fuente']['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e((string) ($noticia['fuente']['nombre'] ?: 'Ver fuente')) ?></a>
+                            ·
+                        <?php elseif (($noticia['fuente']['nombre'] ?? '') !== '') : ?>
+                            Fuente: <?= e((string) $noticia['fuente']['nombre']) ?> ·
+                        <?php endif; ?>
+                        Publicado por la AMJB el <?= e(fecha_es($noticia['fecha'])) ?>.
+                    </p>
+                <?php endif; ?>
 
                 <div class="article__share">
                     <span>Compartir</span>

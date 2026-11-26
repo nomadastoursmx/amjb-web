@@ -14,8 +14,8 @@ desktop.ini
 !.env.example
 
 # Dependencias (no se usan, pero por si acaso)
-vendor/
-node_modules/
+/vendor/
+/node_modules/
 
 # Herramientas locales de desarrollo
 .tools/

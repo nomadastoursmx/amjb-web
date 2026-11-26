@@ -9,7 +9,7 @@
 | --- | --- |
 | Nombre, lema, correo, teléfono, dirección, redes sociales | `includes/config.php` |
 | Cifras de la portada | `includes/config.php` → `SITE_STATS` |
-| Noticias | `data/noticias.php` |
+| Noticias | Pages CMS o `content/noticias.json` |
 | Programas | `data/programas.php` |
 | Consejo Directivo | `data/consejo.php` |
 | Historia, misión, visión, valores y preguntas frecuentes | `data/institucional.php` |
@@ -18,38 +18,46 @@
 | Colores, tipografía y estilos | `assets/css/styles.css` |
 | Textos de cada página | `pages/*.php` |
 
-## 2. Publicar una noticia
+## 2. Publicar una noticia (Pages CMS)
 
-Abre `data/noticias.php` y copia un bloque completo. La noticia más reciente debe ir
-**al principio** de la lista, porque es la que aparece como destacada.
+La forma recomendada es el panel **Pages CMS**:
 
-```php
-[
-    'slug' => 'mi-noticia',                  // dirección única, sin acentos ni espacios
-    'titulo' => 'Título de la noticia',
-    'categoria' => 'Convención',             // Convención, Vinculación, Gremio, Alianzas, Historia
-    'fecha' => '2026-11-25',                 // formato AAAA-MM-DD
-    'lugar' => 'San Cristóbal de las Casas, Chis.',
-    'resumen' => 'Dos o tres líneas que expliquen la noticia.',
-    'cuerpo' => [
-        'Primer párrafo.',
-        'Segundo párrafo.',
-    ],
-    'fuente' => [
-        'nombre' => 'Nombre del medio',
-        'url' => 'https://ejemplo.com/nota',
-    ],
-    'destacada' => true,
-    'portada' => 'convencion',                // convencion | vinculacion | gremio | alianzas | historia
-],
+1. Entra a <https://app.pagescms.org> e inicia sesión con GitHub.
+2. Abre el repositorio `amjb-web` y elige **Noticias**.
+3. Pulsa **Add** y llena los campos: título, identificador, fecha, categoría, lugar,
+   resumen, contenido, fotografía y fuente.
+4. Guarda. Pages CMS hace el commit y GitHub Pages reconstruye el sitio.
+
+La guía detallada, con tamaños de foto y permisos, está en
+[`noticias-cms.md`](noticias-cms.md).
+
+Si necesitas editar sin el panel, el contenido vive en `content/noticias.json`.
+Cada noticia es un objeto con esta forma:
+
+```json
+{
+    "titulo": "Título de la noticia",
+    "slug": "mi-noticia",
+    "fecha": "2026-11-26",
+    "categoria": "Convención",
+    "lugar": "San Cristóbal de las Casas, Chis.",
+    "resumen": "Dos o tres líneas que expliquen la noticia.",
+    "cuerpo": "Primer párrafo.\n\nSegundo párrafo.",
+    "imagen": "assets/img/noticias/foto.jpg",
+    "destacada": true,
+    "fuente_nombre": "Nombre del medio",
+    "fuente_url": "https://ejemplo.com/nota"
+}
 ```
 
-Después de publicar, agrega la URL a `sitemap.xml`.
+El `sitemap.xml` y las páginas de noticias se generan solos en la compilación; no
+hay que agregarlos a mano.
 
 ## 3. Cambiar imágenes
 
-- Guárdalas en `assets/img/` (o `assets/img/operativos/`).
-- Usa JPG para fotografías y PNG para logotipos.
+- Las fotos de noticias se suben desde Pages CMS y quedan en `assets/img/noticias/`.
+- Las demás imágenes del sitio van en `assets/img/` o `assets/img/operativos/`.
+- Usa JPG o WebP para fotografías y PNG para logotipos.
 - Ancho recomendado: 1600 px para fotos, 1200 × 630 px para la imagen de Open Graph.
 - Comprime las imágenes antes de subirlas (por ejemplo, con Squoosh o TinyPNG).
 - El escudo oficial está en `assets/img/logo.png` (color) y `logo-blanco.png` (blanco).
