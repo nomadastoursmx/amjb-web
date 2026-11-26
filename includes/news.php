@@ -187,12 +187,12 @@ function amjb_news_load(): array
     }
 
     usort($items, static function (array $a, array $b): int {
-        $byDate = strcmp((string) $b['fecha'], (string) $a['fecha']);
-        if ($byDate !== 0) {
-            return $byDate;
+        $byFeatured = (int) $b['destacada'] <=> (int) $a['destacada'];
+        if ($byFeatured !== 0) {
+            return $byFeatured;
         }
 
-        return (int) $b['destacada'] <=> (int) $a['destacada'];
+        return strcmp((string) $b['fecha'], (string) $a['fecha']);
     });
 
     return $items;
