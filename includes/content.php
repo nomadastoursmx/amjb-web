@@ -36,3 +36,21 @@ function amjb_content(string $name): array
 
     return $cache[$name] = is_array($decoded) ? $decoded : [];
 }
+
+/**
+ * Normaliza la ruta de una imagen para que funcione en GitHub Pages.
+ */
+function amjb_img(string $path): string
+{
+    $path = trim($path);
+
+    if ($path === '') {
+        return '';
+    }
+
+    if (preg_match('#^https?://#i', $path) === 1) {
+        return $path;
+    }
+
+    return ltrim($path, '/');
+}

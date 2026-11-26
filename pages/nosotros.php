@@ -59,10 +59,10 @@ $page['footer_cta'] = false;
         <div class="collage" aria-hidden="true">
             <div class="collage__frame"></div>
             <div class="collage__main">
-                <img src="assets/img/operativos/incendio-6.jpg" alt="" width="1600" height="1200" loading="lazy">
+                <img src="<?= e(amjb_img((string) ($nAbout['imagen_principal'] ?? 'assets/img/operativos/incendio-6.jpg'))) ?>" alt="" width="1600" height="1200" loading="lazy">
             </div>
             <div class="collage__small">
-                <img src="assets/img/operativos/rescate-fauna-1.jpg" alt="" width="1600" height="1198" loading="lazy">
+                <img src="<?= e(amjb_img((string) ($nAbout['imagen_secundaria'] ?? 'assets/img/operativos/rescate-fauna-1.jpg'))) ?>" alt="" width="1600" height="1198" loading="lazy">
             </div>
             <p class="collage__tag">1955<span>año de fundación</span></p>
         </div>
@@ -197,19 +197,28 @@ $page['footer_cta'] = false;
 
         <div class="gallery">
             <?php
-            $fotos = [
-                ['src' => 'incendio-3.jpg', 'caption' => 'Incendio estructural · Tuxtla Chico, Chiapas · 23 de noviembre de 2026'],
-                ['src' => 'incendio-2.jpg', 'caption' => 'Combate de incendio con línea de ataque · Tuxtla Chico, Chiapas · 2026'],
-                ['src' => 'incendio-5.jpg', 'caption' => 'Enfriamiento y remoción de escombros · Tuxtla Chico, Chiapas · 2026'],
-                ['src' => 'incendio-6.jpg', 'caption' => 'Revisión de la zona afectada · Tuxtla Chico, Chiapas · 2026'],
-                ['src' => 'incendio-1.jpg', 'caption' => 'Unidad de bomberos en servicio nocturno · Tuxtla Chico, Chiapas · 2026'],
-                ['src' => 'rescate-fauna-1.jpg', 'caption' => 'Rescate de fauna · Tuxtla Gutiérrez, Chiapas · 23 de noviembre de 2026'],
-            ];
-            foreach ($fotos as $foto) :
+            $galeria = (array) ($nosotrosContent['galeria'] ?? []);
+            if ($galeria === []) {
+                $galeria = [
+                    ['imagen' => 'assets/img/operativos/incendio-3.jpg', 'caption' => 'Incendio estructural · Tuxtla Chico, Chiapas · 23 de noviembre de 2026'],
+                    ['imagen' => 'assets/img/operativos/incendio-2.jpg', 'caption' => 'Combate de incendio con línea de ataque · Tuxtla Chico, Chiapas · 2026'],
+                    ['imagen' => 'assets/img/operativos/incendio-5.jpg', 'caption' => 'Enfriamiento y remoción de escombros · Tuxtla Chico, Chiapas · 2026'],
+                    ['imagen' => 'assets/img/operativos/incendio-6.jpg', 'caption' => 'Revisión de la zona afectada · Tuxtla Chico, Chiapas · 2026'],
+                    ['imagen' => 'assets/img/operativos/incendio-1.jpg', 'caption' => 'Unidad de bomberos en servicio nocturno · Tuxtla Chico, Chiapas · 2026'],
+                    ['imagen' => 'assets/img/operativos/rescate-fauna-1.jpg', 'caption' => 'Rescate de fauna · Tuxtla Gutiérrez, Chiapas · 23 de noviembre de 2026'],
+                ];
+            }
+
+            foreach ($galeria as $foto) :
+                $src = amjb_img((string) ($foto['imagen'] ?? ''));
+                if ($src === '') {
+                    continue;
+                }
+                $caption = (string) ($foto['caption'] ?? '');
             ?>
-                <a class="gallery__item" href="assets/img/operativos/<?= e($foto['src']) ?>" data-lightbox data-caption="<?= e($foto['caption']) ?>">
-                    <img src="assets/img/operativos/<?= e($foto['src']) ?>" alt="<?= e($foto['caption']) ?>" loading="lazy" width="1600" height="1200">
-                    <span class="gallery__caption"><?= e($foto['caption']) ?></span>
+                <a class="gallery__item" href="<?= e($src) ?>" data-lightbox data-caption="<?= e($caption) ?>">
+                    <img src="<?= e($src) ?>" alt="<?= e($caption) ?>" loading="lazy" width="1600" height="1200">
+                    <span class="gallery__caption"><?= e($caption) ?></span>
                 </a>
             <?php endforeach; ?>
         </div>

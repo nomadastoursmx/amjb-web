@@ -4,41 +4,47 @@
         "nombre": "Organización de Bomberos Americanos",
         "pais": "América Latina y el Caribe",
         "relacion": "Miembro activo desde 2011",
-        "url": "https://bomberosamericanos.org/"
+        "url": "https://bomberosamericanos.org/",
+        "logo": ""
     },
     {
         "siglas": "USFA",
         "nombre": "U.S. Fire Administration",
         "pais": "Estados Unidos",
         "relacion": "Convenio de colaboración 2023",
-        "url": "https://www.usfa.fema.gov/"
+        "url": "https://www.usfa.fema.gov/",
+        "logo": ""
     },
     {
         "siglas": "AMRACI",
         "nombre": "Asociación Mexicana de Rociadores Automáticos Contra Incendios",
         "pais": "México",
         "relacion": "Convenio de colaboración",
-        "url": "https://amraci.org/"
+        "url": "https://amraci.org/",
+        "logo": ""
     },
     {
         "siglas": "CONAPCI",
         "nombre": "Consejo Nacional de Protección Contra Incendios",
         "pais": "México",
         "relacion": "Convenio de colaboración 2026",
-        "url": "https://amraci.org/"
+        "url": "https://amraci.org/",
+        "logo": ""
     },
     {
         "siglas": "WFC",
         "nombre": "World Fire Congress",
         "pais": "Internacional",
         "relacion": "Participación 2026",
-        "url": "https://www.worldfirecongress.org/"
+        "url": "https://www.worldfirecongress.org/",
+        "logo": ""
     },
     {
         "siglas": "IAFC",
         "nombre": "International Association of Fire Chiefs",
         "pais": "Estados Unidos",
         "relacion": "Intercambio institucional",
-        "url": "https://www.iafc.org/"
+        "url": "https://www.iafc.org/",
+        "logo": ""
     }
 ]

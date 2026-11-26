@@ -3,7 +3,8 @@
         "badge": "Consejo Directivo 2026–2028",
         "titulo": "Unidos somos",
         "enfasis": "más fuertes",
-        "lead": "Somos la Asociación Mexicana de Jefes de Bomberos: la red nacional que representa, capacita y vincula a quienes dirigen los cuerpos de bomberos de México desde 1955."
+        "lead": "Somos la Asociación Mexicana de Jefes de Bomberos: la red nacional que representa, capacita y vincula a quienes dirigen los cuerpos de bomberos de México desde 1955.",
+        "imagen": "assets/img/paginas/hero-operativo.jpg"
     },
     "stats": [
         {
@@ -40,14 +41,15 @@
             "Miembro activo de la OBA desde 2011 y aliado de la USFA desde 2023."
         ],
         "enlace": "Conoce nuestra historia",
-        "imagen_principal": "assets/img/operativos/incendio-3.jpg",
-        "imagen_secundaria": "assets/img/operativos/incendio-2.jpg",
+        "imagen_principal": "assets/img/paginas/incendio-3.jpg",
+        "imagen_secundaria": "assets/img/paginas/incendio-2.jpg",
         "sello_numero": "70",
         "sello_texto": "convenciones"
     },
     "cita": {
         "texto": "Nuestro principal objetivo es la aprobación de la Ley General de Bomberos, para que el servicio sea reconocido y los cuerpos de bomberos tengan presupuesto, equipo y capacitación.",
         "autor": "Marco Antonio Sánchez Guerrero",
-        "cargo": "Presidente de la AMJB · Consejo Directivo 2026–2028"
+        "cargo": "Presidente de la AMJB · Consejo Directivo 2026–2028",
+        "imagen": "assets/img/paginas/incendio-5.jpg"
     }
 }

@@ -51,7 +51,7 @@ $cita = array_merge([
 
 <section class="hero" aria-labelledby="hero-title">
     <div class="hero__media">
-        <img src="assets/img/hero-operativo.jpg" alt="Unidad de bomberos durante un servicio nocturno en Chiapas" width="1920" height="1080" fetchpriority="high">
+        <img src="<?= e(amjb_img((string) ($hero['imagen'] ?? 'assets/img/hero-operativo.jpg'))) ?>" alt="Unidad de bomberos durante un servicio nocturno en Chiapas" width="1920" height="1080" fetchpriority="high">
     </div>
     <div class="hero__grain" aria-hidden="true"></div>
 
@@ -97,10 +97,10 @@ $cita = array_merge([
         <div class="collage" aria-hidden="true">
             <div class="collage__frame"></div>
             <div class="collage__main">
-                <img src="<?= e($intro['imagen_principal']) ?>" alt="" width="1600" height="1200" loading="lazy">
+                <img src="<?= e(amjb_img((string) $intro['imagen_principal'])) ?>" alt="" width="1600" height="1200" loading="lazy">
             </div>
             <div class="collage__small">
-                <img src="<?= e($intro['imagen_secundaria']) ?>" alt="" width="1600" height="1200" loading="lazy">
+                <img src="<?= e(amjb_img((string) $intro['imagen_secundaria'])) ?>" alt="" width="1600" height="1200" loading="lazy">
             </div>
             <p class="collage__tag"><?= e($intro['sello_numero']) ?><span><?= e($intro['sello_texto']) ?></span></p>
         </div>
@@ -192,7 +192,7 @@ $cita = array_merge([
             <a class="link-arrow" href="nosotros.php#consejo" style="color:#fff;">Conoce al Consejo Directivo<?= icon('arrow-right') ?></a>
         </div>
         <div class="quote__media" data-reveal>
-            <img src="assets/img/operativos/incendio-5.jpg" alt="Bombero durante la extinción de un incendio estructural" width="1600" height="1200" loading="lazy">
+            <img src="<?= e(amjb_img((string) ($cita['imagen'] ?? 'assets/img/operativos/incendio-5.jpg'))) ?>" alt="Bombero durante la extinción de un incendio estructural" width="1600" height="1200" loading="lazy">
         </div>
     </div>
 </section>
@@ -223,8 +223,13 @@ $cita = array_merge([
 
         <div class="allies">
             <?php foreach ($aliados as $aliado) : ?>
+                <?php $logo = amjb_img((string) ($aliado['logo'] ?? '')); ?>
                 <a class="ally" href="<?= e($aliado['url']) ?>" target="_blank" rel="noopener noreferrer" data-reveal>
-                    <span class="ally__siglas"><?= e($aliado['siglas']) ?></span>
+                    <?php if ($logo !== '') : ?>
+                        <img class="ally__logo" src="<?= e($logo) ?>" alt="<?= e($aliado['nombre']) ?>" loading="lazy">
+                    <?php else : ?>
+                        <span class="ally__siglas"><?= e($aliado['siglas']) ?></span>
+                    <?php endif; ?>
                     <span class="ally__nombre"><?= e($aliado['nombre']) ?></span>
                     <span class="ally__relacion"><?= e($aliado['relacion']) ?></span>
                 </a>

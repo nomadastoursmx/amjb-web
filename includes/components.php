@@ -131,7 +131,12 @@ function person_card(array $persona): string
     $nombre = (string) ($persona['nombre'] ?? '');
 
     $html = '<article class="person" data-reveal>';
-    $html .= '<span class="person__monogram" aria-hidden="true">' . e(initials($nombre)) . '</span>';
+    $foto = amjb_img((string) ($persona['foto'] ?? ''));
+    if ($foto !== '') {
+        $html .= '<img class="person__photo" src="' . e($foto) . '" alt="" width="52" height="52" loading="lazy">';
+    } else {
+        $html .= '<span class="person__monogram" aria-hidden="true">' . e(initials($nombre)) . '</span>';
+    }
     $html .= '<div class="person__info">';
     $html .= '<p class="person__role">' . e((string) ($persona['cargo'] ?? '')) . '</p>';
     $html .= '<h3 class="person__name">' . e($nombre) . '</h3>';

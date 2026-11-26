@@ -106,7 +106,35 @@
             "parrafos": [
                 "Nacimos el 22 de septiembre de 1955 en Querétaro, durante la Primera Convención Nacional de Jefes de Bomberos, y adoptamos nuestro nombre actual en 1971. Desde entonces funcionamos como un espacio de cooperación técnica, capacitación y representación gremial.",
                 "Nuestros integrantes son bomberos y bomberas en activo —voluntarios, municipales, industriales y aeronáuticos— que ocupan cargos directivos en dependencias públicas y privadas como CFE, Pemex, la Marina y cientos de ayuntamientos."
-            ]
+            ],
+            "imagen_principal": "assets/img/paginas/incendio-6.jpg",
+            "imagen_secundaria": "assets/img/paginas/rescate-fauna-1.jpg"
         }
-    }
+    },
+    "galeria": [
+        {
+            "imagen": "assets/img/paginas/incendio-3.jpg",
+            "caption": "Incendio estructural · Tuxtla Chico, Chiapas · 23 de noviembre de 2026"
+        },
+        {
+            "imagen": "assets/img/paginas/incendio-2.jpg",
+            "caption": "Combate de incendio con línea de ataque · Tuxtla Chico, Chiapas · 2026"
+        },
+        {
+            "imagen": "assets/img/paginas/incendio-5.jpg",
+            "caption": "Enfriamiento y remoción de escombros · Tuxtla Chico, Chiapas · 2026"
+        },
+        {
+            "imagen": "assets/img/paginas/incendio-6.jpg",
+            "caption": "Revisión de la zona afectada · Tuxtla Chico, Chiapas · 2026"
+        },
+        {
+            "imagen": "assets/img/paginas/incendio-1.jpg",
+            "caption": "Unidad de bomberos en servicio nocturno · Tuxtla Chico, Chiapas · 2026"
+        },
+        {
+            "imagen": "assets/img/paginas/rescate-fauna-1.jpg",
+            "caption": "Rescate de fauna · Tuxtla Gutiérrez, Chiapas · 23 de noviembre de 2026"
+        }
+    ]
 }

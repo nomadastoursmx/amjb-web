@@ -1,8 +1,28 @@
 media:
-  input: assets/img/noticias
-  output: /assets/img/noticias
-  extensions: [jpg, jpeg, png, webp]
-  rename: safe
+  - name: noticias
+    label: Fotos de noticias
+    input: assets/img/noticias
+    output: /assets/img/noticias
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: paginas
+    label: Fotos de páginas
+    input: assets/img/paginas
+    output: /assets/img/paginas
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: consejo
+    label: Fotos del Consejo
+    input: assets/img/consejo
+    output: /assets/img/consejo
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: aliados
+    label: Logos de aliados
+    input: assets/img/aliados
+    output: /assets/img/aliados
+    extensions: [jpg, jpeg, png, webp, svg]
+    rename: safe
 
 content:
   - name: noticias
@@ -38,9 +58,13 @@ content:
       - name: cuerpo
         label: Contenido de la nota
         type: rich-text
+        options:
+          media: noticias
       - name: imagen
         label: Fotografía de portada
         type: image
+        options:
+          media: noticias
       - name: destacada
         label: Destacar en portada
         type: boolean
@@ -91,6 +115,16 @@ content:
                 label: Párrafos
                 type: text
                 list: true
+              - name: imagen_principal
+                label: Imagen principal del collage
+                type: image
+                options:
+                  media: paginas
+              - name: imagen_secundaria
+                label: Imagen secundaria del collage
+                type: image
+                options:
+                  media: paginas
       - name: mision
         label: Misión
         type: text
@@ -148,6 +182,21 @@ content:
           - name: respuesta
             label: Respuesta
             type: text
+      - name: galeria
+        label: Galería de fotos
+        type: object
+        list:
+          collapsible:
+            summary: "{caption}"
+        fields:
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              media: paginas
+          - name: caption
+            label: Descripción
+            type: string
 
   - name: consejo
     label: Consejo Directivo
@@ -179,6 +228,11 @@ content:
           - name: funcion
             label: Función
             type: text
+          - name: foto
+            label: Fotografía
+            type: image
+            options:
+              media: consejo
 
   - name: programas
     label: Programas
@@ -343,6 +397,11 @@ content:
       - name: url
         label: Enlace
         type: string
+      - name: logo
+        label: Logotipo
+        type: image
+        options:
+          media: aliados
 
   - name: inicio
     label: Inicio (portada)
@@ -366,6 +425,11 @@ content:
           - name: lead
             label: Texto de entrada
             type: text
+          - name: imagen
+            label: Imagen de fondo
+            type: image
+            options:
+              media: paginas
       - name: stats
         label: Cifras
         type: object
@@ -404,11 +468,15 @@ content:
             label: Texto del enlace
             type: string
           - name: imagen_principal
-            label: Imagen principal (ruta)
-            type: string
+            label: Imagen principal
+            type: image
+            options:
+              media: paginas
           - name: imagen_secundaria
-            label: Imagen secundaria (ruta)
-            type: string
+            label: Imagen secundaria
+            type: image
+            options:
+              media: paginas
           - name: sello_numero
             label: Número del sello
             type: string
@@ -428,6 +496,11 @@ content:
           - name: cargo
             label: Cargo
             type: string
+          - name: imagen
+            label: Fotografía
+            type: image
+            options:
+              media: paginas
 
   - name: membresia
     label: Membresía
