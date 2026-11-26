@@ -59,8 +59,8 @@ En el repositorio: **Settings → Secrets and variables → Actions → New repo
 
 ### 4. Publicar
 
-Cada `git push` a `main` dispara `.github/workflows/deploy.yml` y sube los archivos
-por FTP. También puedes ejecutarlo a mano desde **Actions → Desplegar sitio → Run workflow**.
+Ejecuta el workflow **Desplegar sitio** manualmente desde **Actions → Desplegar sitio →
+Run workflow**. Así el despliegue por FTP no interfiere con GitHub Pages.
 
 ### 5. Activar HTTPS
 

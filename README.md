@@ -160,7 +160,7 @@ Guía completa: [`docs/github-pages.md`](docs/github-pages.md).
 1. Contrata un hosting con PHP 8 (InfinityFree, cPanel, etc.).
 2. En **Settings → Secrets and variables → Actions**, agrega `FTP_SERVER`,
    `FTP_USERNAME`, `FTP_PASSWORD` y `FTP_DIR`.
-3. Cada push a `main` publica automáticamente por FTP.
+3. Ejecuta manualmente **Actions → Desplegar sitio → Run workflow**.
 
 El paso a paso está en [`docs/publicacion.md`](docs/publicacion.md).
 
