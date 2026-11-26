@@ -17,6 +17,36 @@ $noticias = require __DIR__ . '/../data/noticias.php';
 $convenciones = require __DIR__ . '/../data/convenciones.php';
 $estados = require __DIR__ . '/../data/estados.php';
 $aliados = require __DIR__ . '/../data/aliados.php';
+
+require_once __DIR__ . '/../includes/content.php';
+$inicio = amjb_content('inicio');
+
+$hero = array_merge([
+    'badge' => 'Consejo Directivo 2026–2028',
+    'titulo' => 'Unidos somos',
+    'enfasis' => 'más fuertes',
+    'lead' => 'Somos la Asociación Mexicana de Jefes de Bomberos: la red nacional que representa, capacita y vincula a quienes dirigen los cuerpos de bomberos de México desde 1955.',
+], is_array($inicio['hero'] ?? null) ? $inicio['hero'] : []);
+
+$stats = !empty($inicio['stats']) && is_array($inicio['stats']) ? $inicio['stats'] : SITE_STATS;
+
+$intro = array_merge([
+    'eyebrow' => 'Quiénes somos',
+    'titulo' => 'Una institución que une a los bomberos de México',
+    'parrafos' => [],
+    'bullets' => [],
+    'enlace' => 'Conoce nuestra historia',
+    'imagen_principal' => 'assets/img/operativos/incendio-3.jpg',
+    'imagen_secundaria' => 'assets/img/operativos/incendio-2.jpg',
+    'sello_numero' => '70',
+    'sello_texto' => 'convenciones',
+], is_array($inicio['intro'] ?? null) ? $inicio['intro'] : []);
+
+$cita = array_merge([
+    'texto' => 'Nuestro principal objetivo es la aprobación de la Ley General de Bomberos, para que el servicio sea reconocido y los cuerpos de bomberos tengan presupuesto, equipo y capacitación.',
+    'autor' => 'Marco Antonio Sánchez Guerrero',
+    'cargo' => 'Presidente de la AMJB · Consejo Directivo 2026–2028',
+], is_array($inicio['cita'] ?? null) ? $inicio['cita'] : []);
 ?>
 
 <section class="hero" aria-labelledby="hero-title">
@@ -27,12 +57,9 @@ $aliados = require __DIR__ . '/../data/aliados.php';
 
     <div class="container hero__inner">
         <div class="hero__content">
-            <p class="hero__badge"><?= icon('shield') ?> Consejo Directivo 2026–2028</p>
-            <h1 class="hero__title" id="hero-title">Unidos somos <em>más fuertes</em></h1>
-            <p class="hero__lead">
-                Somos la Asociación Mexicana de Jefes de Bomberos: la red nacional que representa,
-                capacita y vincula a quienes dirigen los cuerpos de bomberos de México desde 1955.
-            </p>
+            <p class="hero__badge"><?= icon('shield') ?> <?= e($hero['badge']) ?></p>
+            <h1 class="hero__title" id="hero-title"><?= e($hero['titulo']) ?> <em><?= e($hero['enfasis']) ?></em></h1>
+            <p class="hero__lead"><?= e($hero['lead']) ?></p>
             <div class="hero__actions">
                 <a class="btn btn--primary" href="nosotros.php"><span>Conoce la AMJB</span><?= icon('arrow-right') ?></a>
                 <a class="btn btn--ghost" href="membresia.php"><span>Quiero afiliarme</span><?= icon('arrow-up-right') ?></a>
@@ -40,7 +67,7 @@ $aliados = require __DIR__ . '/../data/aliados.php';
         </div>
 
         <div class="hero__stats" role="group" aria-label="Cifras de la asociación">
-            <?php foreach (SITE_STATS as $stat) : ?>
+            <?php foreach ($stats as $stat) : ?>
                 <?= stat_block($stat) ?>
             <?php endforeach; ?>
         </div>
@@ -52,36 +79,30 @@ $aliados = require __DIR__ . '/../data/aliados.php';
 <section class="section" aria-labelledby="quienes-title">
     <div class="container split">
         <div class="split__copy">
-            <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span>Quiénes somos</p>
-            <h2 id="quienes-title" style="font-size: clamp(2.1rem, 4.4vw, 3.4rem); margin-bottom: 18px;">Una institución que une a los bomberos de México</h2>
-            <p>
-                Fundada en 1955, la AMJB reúne a los jefes, mandos y directivos de los cuerpos de bomberos
-                voluntarios, municipales, industriales y aeronáuticos del país. Es un espacio de cooperación
-                donde las experiencias se comparten y los procedimientos se homologan.
-            </p>
-            <p>
-                No dependemos de subsidios públicos: nuestra fuerza está en la unión de sus integrantes y en
-                los convenios que hemos construido con organismos nacionales e internacionales.
-            </p>
+            <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span><?= e($intro['eyebrow']) ?></p>
+            <h2 id="quienes-title" style="font-size: clamp(2.1rem, 4.4vw, 3.4rem); margin-bottom: 18px;"><?= e($intro['titulo']) ?></h2>
+            <?php foreach ((array) $intro['parrafos'] as $parrafo) : ?>
+                <p><?= e((string) $parrafo) ?></p>
+            <?php endforeach; ?>
 
             <ul class="split__list">
-                <li><?= icon('check-circle') ?><span><strong>Desde 1955:</strong> más de 70 convenciones nacionales ininterrumpidas.</span></li>
-                <li><?= icon('check-circle') ?><span><strong>121 cuerpos afiliados</strong> y cerca de 5,900 bomberos y bomberas en la red.</span></li>
-                <li><?= icon('check-circle') ?><span><strong>Miembro activo de la OBA</strong> desde 2011 y aliado de la USFA desde 2023.</span></li>
+                <?php foreach ((array) $intro['bullets'] as $bullet) : ?>
+                    <li><?= icon('check-circle') ?><span><?= e((string) $bullet) ?></span></li>
+                <?php endforeach; ?>
             </ul>
 
-            <a class="link-arrow" href="nosotros.php">Conoce nuestra historia<?= icon('arrow-right') ?></a>
+            <a class="link-arrow" href="nosotros.php"><?= e($intro['enlace']) ?><?= icon('arrow-right') ?></a>
         </div>
 
         <div class="collage" aria-hidden="true">
             <div class="collage__frame"></div>
             <div class="collage__main">
-                <img src="assets/img/operativos/incendio-3.jpg" alt="" width="1600" height="1200" loading="lazy">
+                <img src="<?= e($intro['imagen_principal']) ?>" alt="" width="1600" height="1200" loading="lazy">
             </div>
             <div class="collage__small">
-                <img src="assets/img/operativos/incendio-2.jpg" alt="" width="1600" height="1200" loading="lazy">
+                <img src="<?= e($intro['imagen_secundaria']) ?>" alt="" width="1600" height="1200" loading="lazy">
             </div>
-            <p class="collage__tag">70<span>convenciones</span></p>
+            <p class="collage__tag"><?= e($intro['sello_numero']) ?><span><?= e($intro['sello_texto']) ?></span></p>
         </div>
     </div>
 </section>
@@ -163,13 +184,10 @@ $aliados = require __DIR__ . '/../data/aliados.php';
     <div class="container split">
         <div class="split__copy" data-reveal>
             <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span>La voz de la AMJB</p>
-            <blockquote class="quote">
-                Nuestro principal objetivo es la aprobación de la Ley General de Bomberos, para que el servicio
-                sea reconocido y los cuerpos de bomberos tengan presupuesto, equipo y capacitación.
-            </blockquote>
+            <blockquote class="quote"><?= e($cita['texto']) ?></blockquote>
             <p class="quote__author">
-                <strong>Marco Antonio Sánchez Guerrero</strong>
-                <span>Presidente de la AMJB · Consejo Directivo 2026–2028</span>
+                <strong><?= e($cita['autor']) ?></strong>
+                <span><?= e($cita['cargo']) ?></span>
             </p>
             <a class="link-arrow" href="nosotros.php#consejo" style="color:#fff;">Conoce al Consejo Directivo<?= icon('arrow-right') ?></a>
         </div>

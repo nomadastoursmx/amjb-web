@@ -23,7 +23,8 @@ en **GitHub Pages**, conservando el código PHP en el repositorio.
 - Formulario de contacto con CSRF, honeypot, control de tiempo, límite de envíos,
   validación y respaldo en archivo. En GitHub Pages se envía por Web3Forms.
 - **Publicación gratuita en GitHub Pages** con compilación automática a HTML.
-- **Panel de noticias y fotos con Pages CMS**, sin tocar código.
+- **Panel de contenido con Pages CMS** para editar Inicio, Nosotros, Consejo,
+  Programas, Convención, Membresía, Aliados y Noticias sin tocar código.
 - SEO: metadatos por página, Open Graph, Twitter Cards, JSON-LD (`NGO` y `NewsArticle`),
   `sitemap.xml` y `robots.txt`.
 - Accesibilidad: navegación por teclado, `skip link`, foco visible, `aria-*`,
@@ -105,7 +106,14 @@ web-amjb/
 │   ├── header.php / footer.php
 │   └── contact-handler.php   Validación del formulario
 ├── content/
-│   └── noticias.json         📝 Noticias editables desde Pages CMS
+│   ├── noticias.json         📝 Noticias
+│   ├── inicio.json           Portada, cifras y cita
+│   ├── institucional.json    Nosotros, historia, valores y FAQ
+│   ├── consejo.json          Consejo Directivo
+│   ├── programas.json        Programas
+│   ├── convencion.json       Convención y ediciones
+│   ├── membresia.json        Membresía
+│   └── aliados.json          Aliados
 ├── pages/                    Contenido de cada página
 ├── data/                     📝 Noticias, programas, consejo, convenciones
 ├── assets/
@@ -191,21 +199,29 @@ docker compose up -d --build
 
 ---
 
-## Noticias y fotos (Pages CMS)
+## Contenido editable (Pages CMS)
 
-El sitio incluye un panel gratuito para publicar noticias y subir fotos sin tocar
-código:
+El sitio incluye un panel gratuito para editar el contenido sin tocar código:
+
+- **Inicio:** portada, cifras, presentación y cita.
+- **Nosotros:** encabezado, misión, visión, valores, historia y FAQ.
+- **Consejo Directivo:** integrantes y cargos.
+- **Programas:** lista y descripciones.
+- **Convención:** última edición, próxima e historial.
+- **Membresía:** beneficios, pasos, requisitos y tipos de bomberos.
+- **Aliados:** organismos y enlaces.
+- **Noticias:** notas, fotos y destacadas.
 
 1. Entra a <https://app.pagescms.org> e inicia sesión con GitHub.
 2. Instala la GitHub App de Pages CMS y dale acceso al repositorio.
-3. Abre **Noticias**, crea o edita una entrada y guarda.
+3. Elige la sección, edita o pulsa **Add** y guarda.
 4. Pages CMS hace el commit y GitHub Pages reconstruye el sitio en uno o dos minutos.
 
-Los datos se guardan en `content/noticias.json` y las fotos en
+Los datos se guardan en `content/` y las fotos de noticias en
 `assets/img/noticias/`. La guía completa está en
 [`docs/noticias-cms.md`](docs/noticias-cms.md).
 
-Si el panel no está disponible, también puedes editar `content/noticias.json`
+Si el panel no está disponible, también puedes editar los archivos JSON
 directamente en GitHub.
 
 ---
@@ -242,8 +258,8 @@ Estos puntos requieren decisión de la AMJB:
 6. **Cuotas de membresía.** El sitio no publica montos; confirmar si deben mostrarse.
 7. **Formulario.** Confirmar a qué correo llegan los mensajes de Web3Forms y probar
    un envío real; la clave ya está configurada en el repositorio.
-8. **Pages CMS.** Instalar la GitHub App de Pages CMS para habilitar el panel de
-   noticias.
+8. **Pages CMS.** Verificar que el panel muestre todas las secciones y que los
+   editores tengan acceso.
 9. **Dominio propio.** Si se usa `www.bomberosdemexico.org.mx`, configurarlo en
    **Settings → Pages → Custom domain** y en el DNS.
 

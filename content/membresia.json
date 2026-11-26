@@ -1,0 +1,107 @@
+{
+    "intro": {
+        "eyebrow": "Hagamos equipo",
+        "titulo": "Suma tu cuerpo de bomberos a la red",
+        "lead": "La AMJB es tan fuerte como sus integrantes. Afiliarse significa compartir experiencias, acceder a capacitación y tener una voz común ante las autoridades."
+    },
+    "dirigida": {
+        "eyebrow": "A quién está dirigida",
+        "titulo": "Una red para quienes dirigen",
+        "lead": "La membresía está pensada para jefes, mandos y directivos de cuerpos de bomberos de todo el país.",
+        "tipos": [
+            {
+                "icono": "shield",
+                "titulo": "Bomberos municipales",
+                "texto": "Corporaciones dependientes de ayuntamientos y gobiernos estatales."
+            },
+            {
+                "icono": "heart",
+                "titulo": "Bomberos voluntarios",
+                "texto": "Asociaciones civiles y grupos voluntarios que protegen a sus comunidades."
+            },
+            {
+                "icono": "building",
+                "titulo": "Bomberos industriales",
+                "texto": "Brigadas y cuerpos internos de empresas e instalaciones estratégicas."
+            },
+            {
+                "icono": "globe",
+                "titulo": "Bomberos aeronáuticos",
+                "texto": "Servicios de salvamento y extinción de incendios en aeródromos y aeropuertos."
+            }
+        ]
+    },
+    "beneficios": {
+        "eyebrow": "Beneficios",
+        "titulo": "Qué obtienes al afiliarte",
+        "lead": "Formar parte de la AMJB abre la puerta a capacitación, convenios y una comunidad de pares.",
+        "items": [
+            {
+                "icono": "graduation",
+                "titulo": "Capacitación",
+                "texto": "Acceso a talleres, conferencias y programas de actualización técnica durante todo el año."
+            },
+            {
+                "icono": "users",
+                "titulo": "Convención Nacional",
+                "texto": "Participación en el encuentro anual del gremio, con delegaciones nacionales e internacionales."
+            },
+            {
+                "icono": "globe",
+                "titulo": "Vinculación",
+                "texto": "Conexión con la OBA, la USFA y organismos de cooperación internacional."
+            },
+            {
+                "icono": "megaphone",
+                "titulo": "Representación",
+                "texto": "Una voz común ante autoridades federales, estatales y municipales."
+            },
+            {
+                "icono": "award",
+                "titulo": "Profesionalización",
+                "texto": "Convenios de homologación y evaluación con asociaciones y centros especializados."
+            },
+            {
+                "icono": "heart",
+                "titulo": "Comunidad",
+                "texto": "Una red de jefes y mandos dispuestos a compartir experiencias y apoyarse."
+            }
+        ]
+    },
+    "proceso": {
+        "eyebrow": "Proceso",
+        "titulo": "Cómo afiliarse en cuatro pasos",
+        "lead": "Cada solicitud es revisada por el Consejo Directivo para cuidar la calidad y el compromiso de la red.",
+        "pasos": [
+            {
+                "titulo": "Solicitud",
+                "texto": "Envía el formato de solicitud con los datos de tu institución y de la persona que representará al cuerpo de bomberos."
+            },
+            {
+                "titulo": "Validación",
+                "texto": "El Consejo Directivo revisa la documentación y confirma que la corporación cumpla con los requisitos."
+            },
+            {
+                "titulo": "Aprobación",
+                "texto": "La afiliación se aprueba en sesión del Consejo y se notifica a la institución solicitante."
+            },
+            {
+                "titulo": "Bienvenida",
+                "texto": "La corporación se integra a la red, recibe sus credenciales y accede a los beneficios vigentes."
+            }
+        ]
+    },
+    "requisitos": {
+        "eyebrow": "Requisitos",
+        "titulo": "Qué necesitas para iniciar",
+        "items": [
+            "Ser jefe, mando o directivo en activo de un cuerpo de bomberos.",
+            "Presentar carta de la institución que respalde la solicitud.",
+            "Compartir los datos de contacto oficiales de la corporación.",
+            "Aceptar los estatutos y el código de conducta de la AMJB.",
+            "Cubrir la cuota anual vigente determinada por el Consejo."
+        ],
+        "nota": "¿Tienes dudas sobre tu caso? Escríbenos y te orientamos sin compromiso."
+    },
+    "faq_titulo": "Lo que más nos preguntan"
+}

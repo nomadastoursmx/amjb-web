@@ -14,6 +14,8 @@ if (!defined('AMJB')) {
 
 $convenciones = require __DIR__ . '/../data/convenciones.php';
 $institucional = require __DIR__ . '/../data/institucional.php';
+$convencionContent = amjb_content('convencion');
+$cIntro = is_array($convencionContent['intro'] ?? null) ? $convencionContent['intro'] : [];
 $ultima = $convenciones['ultima'];
 $proxima = $convenciones['proxima'];
 
@@ -27,12 +29,9 @@ $page['footer_cta'] = false;
                 ['label' => 'Inicio', 'href' => 'index.php'],
                 ['label' => 'Convención Nacional'],
             ]) ?>
-            <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span>Desde 1955</p>
-            <h1>La Convención Nacional de Bomberos</h1>
-            <p class="page-hero__lead">
-                El encuentro anual donde el gremio bomberil mexicano se capacita, comparte experiencias,
-                renueva su dirigencia y fortalece los lazos con la comunidad internacional.
-            </p>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span><?= e((string) ($cIntro['eyebrow'] ?? 'Desde 1955')) ?></p>
+            <h1><?= e((string) ($cIntro['titulo'] ?? 'La Convención Nacional de Bomberos')) ?></h1>
+            <p class="page-hero__lead"><?= e((string) ($cIntro['lead'] ?? '')) ?></p>
         </div>
     </div>
 </section>

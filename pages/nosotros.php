@@ -15,6 +15,12 @@ if (!defined('AMJB')) {
 $institucional = require __DIR__ . '/../data/institucional.php';
 $consejo = require __DIR__ . '/../data/consejo.php';
 
+require_once __DIR__ . '/../includes/content.php';
+$nosotrosContent = amjb_content('institucional');
+$nIntro = is_array($nosotrosContent['intro'] ?? null) ? $nosotrosContent['intro'] : [];
+$nHero = is_array($nIntro['hero'] ?? null) ? $nIntro['hero'] : [];
+$nAbout = is_array($nIntro['about'] ?? null) ? $nIntro['about'] : [];
+
 // Esta página ya incluye su propia banda de llamada a la acción.
 $page['footer_cta'] = false;
 ?>
@@ -26,12 +32,9 @@ $page['footer_cta'] = false;
                 ['label' => 'Inicio', 'href' => 'index.php'],
                 ['label' => 'Nosotros'],
             ]) ?>
-            <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span>Desde 1955</p>
-            <h1>Una historia de unión y servicio</h1>
-            <p class="page-hero__lead">
-                Somos la asociación que reúne a los jefes y mandos de los cuerpos de bomberos de México.
-                Nuestra razón de ser es simple: que ningún bombero enfrente solo los retos de su labor.
-            </p>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span><?= e((string) ($nHero['eyebrow'] ?? 'Desde 1955')) ?></p>
+            <h1><?= e((string) ($nHero['titulo'] ?? 'Una historia de unión y servicio')) ?></h1>
+            <p class="page-hero__lead"><?= e((string) ($nHero['lead'] ?? '')) ?></p>
         </div>
     </div>
 </section>
@@ -39,22 +42,12 @@ $page['footer_cta'] = false;
 <section class="section" aria-labelledby="quienes-title">
     <div class="container split">
         <div class="split__copy" data-reveal>
-            <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span>Quiénes somos</p>
-            <h2 id="quienes-title" style="font-size: clamp(2.1rem, 4.4vw, 3.4rem); margin-bottom: 20px;">La AMJB en pocas palabras</h2>
-            <p class="lead">
-                Una asociación civil sin fines de lucro, integrada por los jefes, mandos y directivos de
-                cuerpos de bomberos públicos y privados de todo el país.
-            </p>
-            <p>
-                Nacimos el 22 de septiembre de 1955 en Querétaro, durante la Primera Convención Nacional de
-                Jefes de Bomberos, y adoptamos nuestro nombre actual en 1971. Desde entonces funcionamos como
-                un espacio de cooperación técnica, capacitación y representación gremial.
-            </p>
-            <p>
-                Nuestros integrantes son bomberos y bomberas en activo —voluntarios, municipales, industriales
-                y aeronáuticos— que ocupan cargos directivos en dependencias públicas y privadas como CFE,
-                Pemex, la Marina y cientos de ayuntamientos.
-            </p>
+            <p class="eyebrow"><span class="eyebrow__bar" aria-hidden="true"></span><?= e((string) ($nAbout['eyebrow'] ?? 'Quiénes somos')) ?></p>
+            <h2 id="quienes-title" style="font-size: clamp(2.1rem, 4.4vw, 3.4rem); margin-bottom: 20px;"><?= e((string) ($nAbout['titulo'] ?? 'La AMJB en pocas palabras')) ?></h2>
+            <p class="lead"><?= e((string) ($nAbout['lead'] ?? '')) ?></p>
+            <?php foreach ((array) ($nAbout['parrafos'] ?? []) as $parrafo) : ?>
+                <p><?= e((string) $parrafo) ?></p>
+            <?php endforeach; ?>
 
             <ul class="split__list">
                 <?php foreach ($institucional['ejes'] as $eje) : ?>

@@ -10,7 +10,14 @@
 | Nombre, lema, correo, teléfono, dirección, redes sociales | `includes/config.php` |
 | Cifras de la portada | `includes/config.php` → `SITE_STATS` |
 | Noticias | Pages CMS o `content/noticias.json` |
-| Programas | `data/programas.php` |
+| Inicio (portada, cifras, cita) | Pages CMS o `content/inicio.json` |
+| Nosotros (misión, visión, valores, historia, FAQ) | Pages CMS o `content/institucional.json` |
+| Consejo Directivo | Pages CMS o `content/consejo.json` |
+| Programas | Pages CMS o `content/programas.json` |
+| Convención | Pages CMS o `content/convencion.json` |
+| Membresía | Pages CMS o `content/membresia.json` |
+| Aliados | Pages CMS o `content/aliados.json` |
+| Programas (versión anterior) | `data/programas.php` |
 | Consejo Directivo | `data/consejo.php` |
 | Historia, misión, visión, valores y preguntas frecuentes | `data/institucional.php` |
 | Convenciones (ediciones y próxima sede) | `data/convenciones.php` |
@@ -30,6 +37,11 @@ La forma recomendada es el panel **Pages CMS**:
 
 La guía detallada, con tamaños de foto y permisos, está en
 [`noticias-cms.md`](noticias-cms.md).
+
+El resto de las secciones funciona igual: **Inicio**, **Nosotros**, **Consejo
+Directivo**, **Programas**, **Convención**, **Membresía** y **Aliados** tienen su
+propia entrada en el panel. Para agregar un programa, integrante, edición o aliado,
+usa **Add** dentro de la lista correspondiente y guarda.
 
 Si necesitas editar sin el panel, el contenido vive en `content/noticias.json`.
 Cada noticia es un objeto con esta forma:

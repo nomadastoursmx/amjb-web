@@ -14,6 +14,14 @@ if (!defined('AMJB')) {
 
 $institucional = require __DIR__ . '/../data/institucional.php';
 
+require_once __DIR__ . '/../includes/content.php';
+$m = amjb_content('membresia');
+$mIntro = is_array($m['intro'] ?? null) ? $m['intro'] : [];
+$mDir = is_array($m['dirigida'] ?? null) ? $m['dirigida'] : [];
+$mBen = is_array($m['beneficios'] ?? null) ? $m['beneficios'] : [];
+$mPro = is_array($m['proceso'] ?? null) ? $m['proceso'] : [];
+$mReq = is_array($m['requisitos'] ?? null) ? $m['requisitos'] : [];
+
 $page['footer_cta'] = false;
 ?>
 
@@ -24,12 +32,9 @@ $page['footer_cta'] = false;
                 ['label' => 'Inicio', 'href' => 'index.php'],
                 ['label' => 'Membresía'],
             ]) ?>
-            <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span>Hagamos equipo</p>
-            <h1>Suma tu cuerpo de bomberos a la red</h1>
-            <p class="page-hero__lead">
-                La AMJB es tan fuerte como sus integrantes. Afiliarse significa compartir experiencias,
-                acceder a capacitación y tener una voz común ante las autoridades.
-            </p>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span><?= e((string) ($mIntro['eyebrow'] ?? 'Hagamos equipo')) ?></p>
+            <h1><?= e((string) ($mIntro['titulo'] ?? 'Suma tu cuerpo de bomberos a la red')) ?></h1>
+            <p class="page-hero__lead"><?= e((string) ($mIntro['lead'] ?? '')) ?></p>
         </div>
     </div>
 </section>
@@ -37,32 +42,19 @@ $page['footer_cta'] = false;
 <section class="section" aria-labelledby="dirigida-title">
     <div class="container">
         <?= section_head([
-            'eyebrow' => 'A quién está dirigida',
-            'title' => 'Una red para quienes dirigen',
-            'lead' => 'La membresía está pensada para jefes, mandos y directivos de cuerpos de bomberos de todo el país.',
+            'eyebrow' => (string) ($mDir['eyebrow'] ?? 'A quién está dirigida'),
+            'title' => (string) ($mDir['titulo'] ?? 'Una red para quienes dirigen'),
+            'lead' => (string) ($mDir['lead'] ?? ''),
         ]) ?>
 
         <div class="values">
-            <article class="value" data-reveal>
-                <span class="value__icon"><?= icon('shield') ?></span>
-                <h3>Bomberos municipales</h3>
-                <p>Corporaciones dependientes de ayuntamientos y gobiernos estatales.</p>
-            </article>
-            <article class="value" data-reveal>
-                <span class="value__icon"><?= icon('heart') ?></span>
-                <h3>Bomberos voluntarios</h3>
-                <p>Asociaciones civiles y grupos voluntarios que protegen a sus comunidades.</p>
-            </article>
-            <article class="value" data-reveal>
-                <span class="value__icon"><?= icon('building') ?></span>
-                <h3>Bomberos industriales</h3>
-                <p>Brigadas y cuerpos internos de empresas e instalaciones estratégicas.</p>
-            </article>
-            <article class="value" data-reveal>
-                <span class="value__icon"><?= icon('globe') ?></span>
-                <h3>Bomberos aeronáuticos</h3>
-                <p>Servicios de salvamento y extinción de incendios en aeródromos y aeropuertos.</p>
-            </article>
+            <?php foreach ((array) ($mDir['tipos'] ?? []) as $tipo) : ?>
+                <article class="value" data-reveal>
+                    <span class="value__icon"><?= icon((string) ($tipo['icono'] ?? 'shield')) ?></span>
+                    <h3><?= e((string) ($tipo['titulo'] ?? '')) ?></h3>
+                    <p><?= e((string) ($tipo['texto'] ?? '')) ?></p>
+                </article>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>
@@ -70,42 +62,19 @@ $page['footer_cta'] = false;
 <section class="section section--hueso" aria-labelledby="beneficios-title">
     <div class="container">
         <?= section_head([
-            'eyebrow' => 'Beneficios',
-            'title' => 'Qué obtienes al afiliarte',
-            'lead' => 'Formar parte de la AMJB abre la puerta a capacitación, convenios y una comunidad de pares.',
+            'eyebrow' => (string) ($mBen['eyebrow'] ?? 'Beneficios'),
+            'title' => (string) ($mBen['titulo'] ?? 'Qué obtienes al afiliarte'),
+            'lead' => (string) ($mBen['lead'] ?? ''),
         ]) ?>
 
         <div class="programs-grid">
-            <article class="program-card" data-reveal>
-                <span class="program-card__icon"><?= icon('graduation') ?></span>
-                <h3 class="program-card__title">Capacitación</h3>
-                <p class="program-card__text">Acceso a talleres, conferencias y programas de actualización técnica durante todo el año.</p>
-            </article>
-            <article class="program-card" data-reveal>
-                <span class="program-card__icon"><?= icon('users') ?></span>
-                <h3 class="program-card__title">Convención Nacional</h3>
-                <p class="program-card__text">Participación en el encuentro anual del gremio, con delegaciones nacionales e internacionales.</p>
-            </article>
-            <article class="program-card" data-reveal>
-                <span class="program-card__icon"><?= icon('globe') ?></span>
-                <h3 class="program-card__title">Vinculación</h3>
-                <p class="program-card__text">Conexión con la OBA, la USFA y organismos de cooperación internacional.</p>
-            </article>
-            <article class="program-card" data-reveal>
-                <span class="program-card__icon"><?= icon('megaphone') ?></span>
-                <h3 class="program-card__title">Representación</h3>
-                <p class="program-card__text">Una voz común ante autoridades federales, estatales y municipales.</p>
-            </article>
-            <article class="program-card" data-reveal>
-                <span class="program-card__icon"><?= icon('award') ?></span>
-                <h3 class="program-card__title">Profesionalización</h3>
-                <p class="program-card__text">Convenios de homologación y evaluación con asociaciones y centros especializados.</p>
-            </article>
-            <article class="program-card" data-reveal>
-                <span class="program-card__icon"><?= icon('heart') ?></span>
-                <h3 class="program-card__title">Comunidad</h3>
-                <p class="program-card__text">Una red de jefes y mandos dispuestos a compartir experiencias y apoyarse.</p>
-            </article>
+            <?php foreach ((array) ($mBen['items'] ?? []) as $beneficio) : ?>
+                <article class="program-card" data-reveal>
+                    <span class="program-card__icon"><?= icon((string) ($beneficio['icono'] ?? 'award')) ?></span>
+                    <h3 class="program-card__title"><?= e((string) ($beneficio['titulo'] ?? '')) ?></h3>
+                    <p class="program-card__text"><?= e((string) ($beneficio['texto'] ?? '')) ?></p>
+                </article>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>
@@ -113,28 +82,18 @@ $page['footer_cta'] = false;
 <section class="section" aria-labelledby="proceso-title">
     <div class="container">
         <?= section_head([
-            'eyebrow' => 'Proceso',
-            'title' => 'Cómo afiliarse en cuatro pasos',
-            'lead' => 'Cada solicitud es revisada por el Consejo Directivo para cuidar la calidad y el compromiso de la red.',
+            'eyebrow' => (string) ($mPro['eyebrow'] ?? 'Proceso'),
+            'title' => (string) ($mPro['titulo'] ?? 'Cómo afiliarse en cuatro pasos'),
+            'lead' => (string) ($mPro['lead'] ?? ''),
         ]) ?>
 
         <div class="steps">
-            <article class="step" data-reveal>
-                <h3>Solicitud</h3>
-                <p>Envía el formato de solicitud con los datos de tu institución y de la persona que representará al cuerpo de bomberos.</p>
-            </article>
-            <article class="step" data-reveal>
-                <h3>Validación</h3>
-                <p>El Consejo Directivo revisa la documentación y confirma que la corporación cumpla con los requisitos.</p>
-            </article>
-            <article class="step" data-reveal>
-                <h3>Aprobación</h3>
-                <p>La afiliación se aprueba en sesión del Consejo y se notifica a la institución solicitante.</p>
-            </article>
-            <article class="step" data-reveal>
-                <h3>Bienvenida</h3>
-                <p>La corporación se integra a la red, recibe sus credenciales y accede a los beneficios vigentes.</p>
-            </article>
+            <?php foreach ((array) ($mPro['pasos'] ?? []) as $paso) : ?>
+                <article class="step" data-reveal>
+                    <h3><?= e((string) ($paso['titulo'] ?? '')) ?></h3>
+                    <p><?= e((string) ($paso['texto'] ?? '')) ?></p>
+                </article>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>
@@ -142,17 +101,15 @@ $page['footer_cta'] = false;
 <section class="section section--dark" aria-labelledby="requisitos-title">
     <div class="container split">
         <div data-reveal>
-            <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span>Requisitos</p>
-            <h2 id="requisitos-title" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 18px;">Qué necesitas para iniciar</h2>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span><?= e((string) ($mReq['eyebrow'] ?? 'Requisitos')) ?></p>
+            <h2 id="requisitos-title" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 18px;"><?= e((string) ($mReq['titulo'] ?? 'Qué necesitas para iniciar')) ?></h2>
             <ul class="split__list" style="margin-top:0;">
-                <li><?= icon('check') ?><span>Ser jefe, mando o directivo en activo de un cuerpo de bomberos.</span></li>
-                <li><?= icon('check') ?><span>Presentar carta de la institución que respalde la solicitud.</span></li>
-                <li><?= icon('check') ?><span>Compartir los datos de contacto oficiales de la corporación.</span></li>
-                <li><?= icon('check') ?><span>Aceptar los estatutos y el código de conducta de la AMJB.</span></li>
-                <li><?= icon('check') ?><span>Cubrir la cuota anual vigente determinada por el Consejo.</span></li>
+                <?php foreach ((array) ($mReq['items'] ?? []) as $requisito) : ?>
+                    <li><?= icon('check') ?><span><?= e((string) $requisito) ?></span></li>
+                <?php endforeach; ?>
             </ul>
             <p style="margin-top:24px; color:#b9b9c4; font-size:.9rem;">
-                ¿Tienes dudas sobre tu caso? Escríbenos y te orientamos sin compromiso.
+                <?= e((string) ($mReq['nota'] ?? '')) ?>
             </p>
         </div>
 
@@ -177,7 +134,7 @@ $page['footer_cta'] = false;
     <div class="container">
         <?= section_head([
             'eyebrow' => 'Preguntas frecuentes',
-            'title' => 'Lo que más nos preguntan',
+            'title' => (string) ($m['faq_titulo'] ?? 'Lo que más nos preguntan'),
             'align' => 'center',
         ]) ?>
 

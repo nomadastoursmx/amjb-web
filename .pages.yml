@@ -50,3 +50,509 @@ content:
       - name: fuente_url
         label: Fuente (enlace)
         type: string
+
+  - name: institucional
+    label: Nosotros (misión, historia y valores)
+    type: file
+    path: content/institucional.json
+    format: json
+    fields:
+      - name: intro
+        label: Encabezado y presentación
+        type: object
+        fields:
+          - name: hero
+            label: Portada
+            type: object
+            fields:
+              - name: eyebrow
+                label: Texto superior
+                type: string
+              - name: titulo
+                label: Título
+                type: string
+              - name: lead
+                label: Texto de entrada
+                type: text
+          - name: about
+            label: Bloque “Quiénes somos”
+            type: object
+            fields:
+              - name: eyebrow
+                label: Texto superior
+                type: string
+              - name: titulo
+                label: Título
+                type: string
+              - name: lead
+                label: Introducción
+                type: text
+              - name: parrafos
+                label: Párrafos
+                type: text
+                list: true
+      - name: mision
+        label: Misión
+        type: text
+      - name: vision
+        label: Visión
+        type: text
+      - name: ejes
+        label: Ejes de trabajo
+        type: string
+        list: true
+      - name: valores
+        label: Valores
+        type: object
+        list:
+          collapsible:
+            summary: "{titulo}"
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Descripción
+            type: text
+          - name: icono
+            label: Icono
+            type: select
+            options:
+              values: [users, heart, graduation, shield]
+      - name: historia
+        label: Línea del tiempo
+        type: object
+        list:
+          collapsible:
+            summary: "{anio} · {titulo}"
+        fields:
+          - name: anio
+            label: Año
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Descripción
+            type: text
+      - name: faq
+        label: Preguntas frecuentes
+        type: object
+        list:
+          collapsible:
+            summary: "{pregunta}"
+        fields:
+          - name: pregunta
+            label: Pregunta
+            type: string
+          - name: respuesta
+            label: Respuesta
+            type: text
+
+  - name: consejo
+    label: Consejo Directivo
+    type: file
+    path: content/consejo.json
+    format: json
+    fields:
+      - name: periodo
+        label: Periodo
+        type: string
+      - name: nota
+        label: Nota al pie
+        type: text
+      - name: miembros
+        label: Integrantes
+        type: object
+        list:
+          collapsible:
+            summary: "{nombre} · {cargo}"
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+            required: true
+          - name: cargo
+            label: Cargo
+            type: string
+            required: true
+          - name: funcion
+            label: Función
+            type: text
+
+  - name: programas
+    label: Programas
+    type: file
+    path: content/programas.json
+    format: json
+    fields:
+      - name: intro
+        label: Encabezado de la página
+        type: object
+        fields:
+          - name: eyebrow
+            label: Texto superior
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: lead
+            label: Texto de entrada
+            type: text
+      - name: programas
+        label: Lista de programas
+        type: object
+        list:
+          collapsible:
+            summary: "{numero} · {titulo}"
+        fields:
+          - name: slug
+            label: Identificador
+            type: string
+          - name: numero
+            label: Número
+            type: string
+          - name: icono
+            label: Icono
+            type: select
+            options:
+              values: [graduation, award, users, globe, shield, megaphone]
+          - name: titulo
+            label: Título
+            type: string
+          - name: resumen
+            label: Resumen
+            type: text
+          - name: descripcion
+            label: Párrafos
+            type: text
+            list: true
+          - name: puntos
+            label: Puntos clave
+            type: string
+            list: true
+
+  - name: convencion
+    label: Convención Nacional
+    type: file
+    path: content/convencion.json
+    format: json
+    fields:
+      - name: intro
+        label: Encabezado de la página
+        type: object
+        fields:
+          - name: eyebrow
+            label: Texto superior
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: lead
+            label: Texto de entrada
+            type: text
+      - name: ultima
+        label: Última edición
+        type: object
+        fields:
+          - name: numero
+            label: Número romano
+            type: string
+          - name: edicion
+            label: Edición
+            type: string
+          - name: anio
+            label: Año
+            type: string
+          - name: sede
+            label: Sede
+            type: string
+          - name: fechas
+            label: Fechas
+            type: string
+          - name: resumen
+            label: Resumen
+            type: text
+      - name: proxima
+        label: Próxima edición
+        type: object
+        fields:
+          - name: numero
+            label: Número romano
+            type: string
+          - name: edicion
+            label: Edición
+            type: string
+          - name: anio
+            label: Año
+            type: string
+          - name: sede
+            label: Sede
+            type: string
+          - name: ciudad
+            label: Ciudad
+            type: string
+          - name: fecha_texto
+            label: Fecha (texto)
+            type: string
+          - name: nota
+            label: Nota
+            type: text
+      - name: ediciones
+        label: Ediciones anteriores
+        type: object
+        list:
+          collapsible:
+            summary: "{numero} · {anio} · {sede}"
+        fields:
+          - name: numero
+            label: Número romano
+            type: string
+          - name: anio
+            label: Año
+            type: string
+          - name: sede
+            label: Sede
+            type: string
+          - name: fechas
+            label: Fechas
+            type: string
+          - name: detalle
+            label: Detalle
+            type: text
+
+  - name: aliados
+    label: Aliados
+    type: file
+    path: content/aliados.json
+    format: json
+    list: true
+    fields:
+      - name: siglas
+        label: Siglas
+        type: string
+      - name: nombre
+        label: Nombre completo
+        type: string
+      - name: pais
+        label: País o región
+        type: string
+      - name: relacion
+        label: Tipo de relación
+        type: string
+      - name: url
+        label: Enlace
+        type: string
+
+  - name: inicio
+    label: Inicio (portada)
+    type: file
+    path: content/inicio.json
+    format: json
+    fields:
+      - name: hero
+        label: Portada
+        type: object
+        fields:
+          - name: badge
+            label: Texto superior
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: enfasis
+            label: Segunda línea destacada
+            type: string
+          - name: lead
+            label: Texto de entrada
+            type: text
+      - name: stats
+        label: Cifras
+        type: object
+        list:
+          collapsible:
+            summary: "{value} · {label}"
+        fields:
+          - name: value
+            label: Número
+            type: string
+          - name: suffix
+            label: Sufijo
+            type: string
+          - name: label
+            label: Descripción
+            type: string
+      - name: intro
+        label: Bloque “Quiénes somos”
+        type: object
+        fields:
+          - name: eyebrow
+            label: Texto pequeño superior
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: parrafos
+            label: Párrafos
+            type: text
+            list: true
+          - name: bullets
+            label: Puntos destacados
+            type: string
+            list: true
+          - name: enlace
+            label: Texto del enlace
+            type: string
+          - name: imagen_principal
+            label: Imagen principal (ruta)
+            type: string
+          - name: imagen_secundaria
+            label: Imagen secundaria (ruta)
+            type: string
+          - name: sello_numero
+            label: Número del sello
+            type: string
+          - name: sello_texto
+            label: Texto del sello
+            type: string
+      - name: cita
+        label: Cita del presidente
+        type: object
+        fields:
+          - name: texto
+            label: Texto
+            type: text
+          - name: autor
+            label: Autor
+            type: string
+          - name: cargo
+            label: Cargo
+            type: string
+
+  - name: membresia
+    label: Membresía
+    type: file
+    path: content/membresia.json
+    format: json
+    fields:
+      - name: intro
+        label: Encabezado
+        type: object
+        fields:
+          - name: eyebrow
+            label: Texto superior
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: lead
+            label: Texto de entrada
+            type: text
+      - name: dirigida
+        label: A quién está dirigida
+        type: object
+        fields:
+          - name: eyebrow
+            label: Texto superior
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: lead
+            label: Texto de entrada
+            type: text
+          - name: tipos
+            label: Tipos de cuerpo de bomberos
+            type: object
+            list:
+              collapsible:
+                summary: "{titulo}"
+            fields:
+              - name: icono
+                label: Icono
+                type: select
+                options:
+                  values: [shield, heart, building, globe]
+              - name: titulo
+                label: Título
+                type: string
+              - name: texto
+                label: Descripción
+                type: text
+      - name: beneficios
+        label: Beneficios
+        type: object
+        fields:
+          - name: eyebrow
+            label: Texto superior
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: lead
+            label: Texto de entrada
+            type: text
+          - name: items
+            label: Lista de beneficios
+            type: object
+            list:
+              collapsible:
+                summary: "{titulo}"
+            fields:
+              - name: icono
+                label: Icono
+                type: select
+                options:
+                  values: [graduation, users, globe, megaphone, award, heart]
+              - name: titulo
+                label: Título
+                type: string
+              - name: texto
+                label: Descripción
+                type: text
+      - name: proceso
+        label: Proceso de afiliación
+        type: object
+        fields:
+          - name: eyebrow
+            label: Texto superior
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: lead
+            label: Texto de entrada
+            type: text
+          - name: pasos
+            label: Pasos
+            type: object
+            list:
+              collapsible:
+                summary: "{titulo}"
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+              - name: texto
+                label: Descripción
+                type: text
+      - name: requisitos
+        label: Requisitos
+        type: object
+        fields:
+          - name: eyebrow
+            label: Texto superior
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: items
+            label: Lista de requisitos
+            type: string
+            list: true
+          - name: nota
+            label: Nota final
+            type: text
+      - name: faq_titulo
+        label: Título de preguntas frecuentes
+        type: string

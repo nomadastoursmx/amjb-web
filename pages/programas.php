@@ -13,6 +13,9 @@ if (!defined('AMJB')) {
 }
 
 $programas = require __DIR__ . '/../data/programas.php';
+require_once __DIR__ . '/../includes/content.php';
+$programasContent = amjb_content('programas');
+$pIntro = is_array($programasContent['intro'] ?? null) ? $programasContent['intro'] : [];
 
 $page['footer_cta'] = false;
 ?>
@@ -24,12 +27,9 @@ $page['footer_cta'] = false;
                 ['label' => 'Inicio', 'href' => 'index.php'],
                 ['label' => 'Programas'],
             ]) ?>
-            <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span>Qué hacemos</p>
-            <h1>Programas que fortalecen al gremio</h1>
-            <p class="page-hero__lead">
-                La AMJB trabaja en seis frentes para que los cuerpos de bomberos de México estén mejor
-                capacitados, representados y conectados con el mundo.
-            </p>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__bar" aria-hidden="true"></span><?= e((string) ($pIntro['eyebrow'] ?? 'Qué hacemos')) ?></p>
+            <h1><?= e((string) ($pIntro['titulo'] ?? 'Programas que fortalecen al gremio')) ?></h1>
+            <p class="page-hero__lead"><?= e((string) ($pIntro['lead'] ?? '')) ?></p>
         </div>
     </div>
 </section>

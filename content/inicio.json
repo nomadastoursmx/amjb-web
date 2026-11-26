@@ -1,0 +1,53 @@
+{
+    "hero": {
+        "badge": "Consejo Directivo 2026–2028",
+        "titulo": "Unidos somos",
+        "enfasis": "más fuertes",
+        "lead": "Somos la Asociación Mexicana de Jefes de Bomberos: la red nacional que representa, capacita y vincula a quienes dirigen los cuerpos de bomberos de México desde 1955."
+    },
+    "stats": [
+        {
+            "value": "121",
+            "suffix": "",
+            "label": "Cuerpos de bomberos afiliados"
+        },
+        {
+            "value": "5,900",
+            "suffix": "",
+            "label": "Bomberos y bomberas en la red AMJB"
+        },
+        {
+            "value": "32",
+            "suffix": "",
+            "label": "Entidades federativas con presencia"
+        },
+        {
+            "value": "70",
+            "suffix": "",
+            "label": "Convenciones nacionales realizadas"
+        }
+    ],
+    "intro": {
+        "eyebrow": "Quiénes somos",
+        "titulo": "Una institución que une a los bomberos de México",
+        "parrafos": [
+            "Fundada en 1955, la AMJB reúne a los jefes, mandos y directivos de los cuerpos de bomberos voluntarios, municipales, industriales y aeronáuticos del país. Es un espacio de cooperación donde las experiencias se comparten y los procedimientos se homologan.",
+            "No dependemos de subsidios públicos: nuestra fuerza está en la unión de sus integrantes y en los convenios que hemos construido con organismos nacionales e internacionales."
+        ],
+        "bullets": [
+            "Desde 1955: más de 70 convenciones nacionales ininterrumpidas.",
+            "121 cuerpos afiliados y cerca de 5,900 bomberos y bomberas en la red.",
+            "Miembro activo de la OBA desde 2011 y aliado de la USFA desde 2023."
+        ],
+        "enlace": "Conoce nuestra historia",
+        "imagen_principal": "assets/img/operativos/incendio-3.jpg",
+        "imagen_secundaria": "assets/img/operativos/incendio-2.jpg",
+        "sello_numero": "70",
+        "sello_texto": "convenciones"
+    },
+    "cita": {
+        "texto": "Nuestro principal objetivo es la aprobación de la Ley General de Bomberos, para que el servicio sea reconocido y los cuerpos de bomberos tengan presupuesto, equipo y capacitación.",
+        "autor": "Marco Antonio Sánchez Guerrero",
+        "cargo": "Presidente de la AMJB · Consejo Directivo 2026–2028"
+    }
+}
